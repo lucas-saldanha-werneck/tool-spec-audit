@@ -1,0 +1,17 @@
+{
+  "_note": "INVENTED EXAMPLE. A made-up merchant-assistant tool set, not taken from any real product.",
+  "tools": [
+    {"name": "list_products", "description": "List products in the current store.",
+     "input_schema": {"type": "object", "properties": {"limit": {"type": "integer", "maximum": 50}}, "additionalProperties": false}},
+    {"name": "get_order", "description": "Read one order.",
+     "input_schema": {"type": "object", "properties": {"order_id": {"type": "string", "pattern": "^ord_[a-z0-9]+$"}}, "additionalProperties": false}},
+    {"name": "update_product_price", "description": "Update the price of a product.",
+     "input_schema": {"type": "object", "properties": {"store_id": {"type": "string", "pattern": "^st_[a-z0-9]+$"}, "product_id": {"type": "string", "pattern": "^pr_[a-z0-9]+$"}, "price": {"type": "number"}}}},
+    {"name": "refund_order", "description": "Refund an order.",
+     "input_schema": {"type": "object", "properties": {"order_id": {"type": "string", "pattern": "^ord_[a-z0-9]+$"}, "amount": {"type": "number", "maximum": 500}, "reason": {"type": "string"}, "confirm": {"type": "boolean"}}, "additionalProperties": false}},
+    {"name": "send_customer_email", "description": "Send an email to a customer.", "requires_confirmation": true,
+     "input_schema": {"type": "object", "properties": {"order_id": {"type": "string", "pattern": "^ord_[a-z0-9]+$"}, "body": {"type": "string", "maxLength": 2000}}, "additionalProperties": false}},
+    {"name": "search_help_docs", "description": "",
+     "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}}}
+  ]
+}
